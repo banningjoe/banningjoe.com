@@ -1,0 +1,108 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #14213a;
+  --yellow: #f7d917;
+  --mist: #dfe7ec;
+  --night: #0d0d10;
+  --gold: #e0ad52;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(4.5rem, 10vw, 8.5rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 1.125rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2 { font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 5vw, 4rem); }
+p { max-width: 34em; text-wrap: pretty; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 5; background: #fff; padding: 0.5rem 1rem; }
+
+/* Top of the page */
+.hero {
+  position: relative;
+  min-height: min(100svh, 60rem);
+  padding: 1.5rem var(--pad) clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  background: var(--yellow);
+  overflow: hidden;
+}
+nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-weight: 500; }
+nav a { text-decoration: none; padding: 0.4rem 0; }
+nav a:hover { text-decoration: underline; }
+.hero-art { position: absolute; right: 0; top: 0; width: min(56vw, 58rem); max-width: none; }
+.hero-text { position: relative; }
+h1 { font-size: clamp(3.5rem, 11.5vw, 11rem); font-weight: 800; line-height: 0.82; letter-spacing: -0.05em; }
+h1 span { display: block; }
+.hero-text p { margin-top: clamp(1.5rem, 3vw, 2.5rem); font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.4; max-width: min(23em, 36vw); }
+
+/* Software */
+.software { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 5fr 7fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
+.intro p { margin-top: 1.5rem; }
+.tools > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem 1.5rem; padding: 1.5rem 0; border-top: 1px solid #14213a33; }
+.tools > div:first-child { border-top: 0; padding-top: 0.5rem; }
+.tools dt { font-weight: 600; line-height: 36px; }
+.tools dd { margin: 0; }
+.tools ul { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.tools li { display: flex; align-items: center; gap: 0.7rem; }
+.tools li img { width: 36px; height: 36px; object-fit: contain; }
+
+/* Research */
+.research { padding: var(--gap) var(--pad); background: var(--mist); display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 3rem clamp(2rem, 6vw, 6rem); }
+figcaption { margin-top: 1rem; font-size: 0.95rem; line-height: 1.45; max-width: 28em; }
+.research p { margin-top: 1.5rem; }
+.cite cite { display: block; font-style: normal; font-weight: 600; }
+
+.button { display: inline-block; padding: 0.7rem 1.2rem; font-weight: 600; text-decoration: none; background: var(--ink); color: #fff; border-radius: 4px; }
+.button:hover { background: #26406f; }
+
+/* Card game */
+.game { padding: var(--gap) var(--pad); background: var(--night); color: #ece8df; }
+.game-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
+.game h2 { color: var(--gold); }
+.game-intro p + p { margin-top: 1.5rem; }
+.game .button { background: var(--gold); color: var(--night); }
+.game .button:hover { background: #f0c678; }
+.wide { width: 100%; height: clamp(16rem, 48vw, 40rem); object-fit: cover; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.25rem; margin-top: 1.25rem; }
+.boxes img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.boxes h3 { margin-top: 1rem; font-size: 1.25rem; line-height: 1.2; }
+.boxes p { color: #b9b4a8; }
+.art { display: grid; grid-template-columns: 1.42fr 1.5fr 1.09fr; gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+
+footer { padding: clamp(3rem, 6vw, 5rem) var(--pad); background: var(--yellow); }
+footer p:first-child { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.2; }
+.small { margin-top: 1.5rem; font-size: 0.95rem; }
+
+@media (max-width: 1100px) { .hero-art { top: 4.75rem; } }
+@media (max-width: 760px) {
+  nav { font-size: 1rem; column-gap: 1.1rem; }
+  .hero { min-height: 92svh; }
+  .hero-art { width: 78vw; top: 4.5rem; }
+  .hero-text p { max-width: none; }
+  .hero { justify-content: flex-start; gap: 0; }
+  .hero-text { margin-top: calc(101vw + 2rem); }
+  .software, .research, .game-intro, .boxes, .art { grid-template-columns: 1fr; }
+  .tools > div { grid-template-columns: 1fr; }
+  .research figure { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
